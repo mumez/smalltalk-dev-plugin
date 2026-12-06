@@ -84,7 +84,9 @@ If `read_screen` responds, inspect the output for debugger windows (see "Detecti
 
 ### Step 3: Process Hang — Ask User to Restart
 
-If `read_screen` itself times out, **the Smalltalk image has hung at the process level**. MCP tools cannot recover from this state.
+If `read_screen` itself times out, first rule out a connection to the wrong image: if no smalltalk-interop call has succeeded since the session started, or the user says the image runs on another port (e.g. a pharo-dev-spaces slot), the MCP server is probably pointed at the wrong port, not at a hung image. Switch with `reset_connection` (see the `st-init` skill, "Switching to Another Image or Port") and retry.
+
+Otherwise, **the Smalltalk image has hung at the process level**. MCP tools cannot recover from this state.
 
 Ask the user to:
 1. Kill the Pharo/Squeak process (or Docker container) and restart it
