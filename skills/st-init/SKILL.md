@@ -1,7 +1,7 @@
 ---
 name: st-init
-description: Smalltalk (Pharo/Squeak) development session initializer. Use when starting a new Smalltalk development session, when the Smalltalk image connection needs to be established or verified, when the user asks about the development workflow or available commands, when development environment setup is needed, or when Docker or local Pharo/Squeak installation is required.
-allowed-tools: Skill Bash mcp__smalltalk-interop__eval
+description: Smalltalk (Pharo/Squeak) development session initializer. Use when starting a new Smalltalk development session, when the Smalltalk image connection needs to be established or verified, when smalltalk-interop MCP tools time out or must be pointed at another image or port (e.g. a pharo-dev-spaces slot; switch with reset_connection, no restart needed), when the user asks about the development workflow or available commands, when development environment setup is needed, or when Docker or local Pharo/Squeak installation is required.
+allowed-tools: Skill Bash mcp__smalltalk-interop__eval mcp__smalltalk-interop__reset_connection
 ---
 
 # Initialize Smalltalk Development Session
@@ -49,7 +49,7 @@ mcp__smalltalk-interop__eval: 'Smalltalk version'
 ```
 
 - ✅ Returns version string → connected, proceed
-- ❌ Fails or times out → follow [Connection Setup](#connection-setup) below
+- ❌ Fails or times out → if an image is already running on another port (or host), switch to it as in [Switching to Another Image or Port](#switching-to-another-image-or-port); otherwise follow [Connection Setup](#connection-setup) below
 
 ### 4. Confirm Ready
 
@@ -59,6 +59,19 @@ Report status to user:
 ✅ smalltalk-developer skill loaded
 📋 Development workflow: Edit → Lint → Import → Test
 ```
+
+## Switching to Another Image or Port
+
+The MCP server starts on `localhost` and `SIS_PORT` (default `8086`), but that is only the starting point. When the target image listens elsewhere — another local image, a Docker container on a mapped port, or a pharo-dev-spaces slot (its port is in `pds list-slots` / `pds slot N status`) — switch the connection at runtime with `reset_connection`. No restart of the agent or `/mcp` reconnect is needed:
+
+```
+mcp__smalltalk-interop__reset_connection: port=8088
+mcp__smalltalk-interop__reset_connection: host='192.168.0.10', port=8086
+```
+
+Omitted arguments fall back to `localhost` and `SIS_PORT` (or `8086`), so `reset_connection` with no arguments returns to the default. Then verify with `Smalltalk version` via eval as in step 3.
+
+`apply_settings` / `get_settings` change the SisServer's settings inside the image; they cannot help while the connection points at the wrong port.
 
 ## Connection Setup
 
@@ -166,9 +179,9 @@ Pass? → Done  |  Fail? → Debug → Fix → Repeat
 
 | Problem | Solution |
 |---------|---------|
-| Connection timeout | Check if the Smalltalk image is running |
+| Connection timeout | Check if the Smalltalk image is running and which port it listens on; if it is on another port, `reset_connection` with that port |
 | Server not started | Run `SisServer current start` in the Smalltalk image |
-| Port mismatch | Check `SIS_PORT` env var (default: 8086) |
+| Port mismatch | `SIS_PORT` (default: 8086) is only the startup default; switch at runtime with `reset_connection` (see [Switching to Another Image or Port](#switching-to-another-image-or-port)) |
 | MCP issues | Verify `smalltalk-interop-mcp-server` is installed |
 | Docker path issues | Check volume mounts in `compose.yml` |
 
