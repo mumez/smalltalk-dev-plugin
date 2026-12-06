@@ -202,7 +202,7 @@ export SIS_PORT=9090
 claude
 ```
 
-**Note**: The value is read when the MCP server starts. After changing `SIS_PORT`, restart Claude Code (or reconnect the server via `/mcp`).
+**Note**: The value is read when the MCP server starts, as its default port. To switch to another image or port during a session (e.g. a pharo-dev-spaces slot), the agent can call the smalltalk-interop `reset_connection` tool (`host` / `port`; omitted values fall back to `localhost` and `SIS_PORT`) — no restart needed. To change the default itself, set `SIS_PORT` and restart Claude Code (or reconnect the server via `/mcp`).
 
 ## Uninstallation
 
@@ -271,6 +271,7 @@ SisServer current.  "Should show running server"
 
 - Check the Smalltalk image's Transcript for error messages
 - Verify server port matches configuration (`SIS_PORT`, default `8086`): `SisServer teapotConfig`
+- If the image listens on another port, switch the connection with the `reset_connection` tool instead of restarting
 - Try `/st-eval Smalltalk version` to test connection
 
 ## Project Structure
