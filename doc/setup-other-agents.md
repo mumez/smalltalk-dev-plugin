@@ -46,16 +46,15 @@ Alternatively, setup scripts are provided in the `extra/` directory. [Grok Build
 
 `.mcp.json` sets the port as `${SIS_PORT:-8086}`. GitHub Copilot CLI and Gemini CLI expand this at runtime, so `SIS_PORT` can be changed later without re-running setup.
 
-The other agents set up by scripts do not support this syntax. For Cursor, Devin Desktop, Devin CLI, Antigravity IDE, and Antigravity CLI, the setup script writes the port as a literal value: the value of `SIS_PORT` at setup time, or `8086` if unset. To change the port later, re-run the setup script with `SIS_PORT` set (or edit the generated MCP config directly):
+The other agents set up by scripts do not support this syntax. For Devin Desktop, Devin CLI, Antigravity IDE, Antigravity CLI, and Cursor (obsolete), the setup script writes the port as a literal value: the value of `SIS_PORT` at setup time, or `8086` if unset. To change the port later, re-run the setup script with `SIS_PORT` set (or edit the generated MCP config directly):
 
 ```bash
-SIS_PORT=9090 ./extra/setup-cursor.sh -y
+SIS_PORT=9090 ./extra/setup-devin-desktop.sh -y
 ```
 
-Cursor and Devin Desktop support `${env:VAR}` interpolation. With `--sis-port-env`, their setup scripts write `${env:SIS_PORT}` instead, so the port follows `SIS_PORT` at runtime:
+Devin Desktop and Cursor (obsolete) support `${env:VAR}` interpolation. With `--sis-port-env`, their setup scripts write `${env:SIS_PORT}` instead, so the port follows `SIS_PORT` at runtime:
 
 ```bash
-./extra/setup-cursor.sh --sis-port-env
 ./extra/setup-devin-desktop.sh --sis-port-env
 ```
 

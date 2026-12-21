@@ -1,5 +1,9 @@
 #!/bin/bash
 # Setup script to copy Smalltalk development plugin files for Gemini CLI
+#
+# OBSOLETE: Gemini CLI has been replaced by Antigravity CLI. Use setup-antigravity-cli.sh.
+# Kept for existing installations. See doc/setup-other-agents.md.
+#
 # Skills are copied to .agents/skills/ in the target directory (project scope).
 # Commands are copied to .agents/skills/<command-name>/SKILL.md (one subdir per command).
 # MCP config is merged into ~/.gemini/settings.json (user scope).
@@ -50,6 +54,7 @@ TARGET_DIR="$(cd "$TARGET_DIR" && pwd)"
 AGENTS_DIR="$TARGET_DIR/.agents"
 SKILLS_DIR="$AGENTS_DIR/skills"
 
+echo "Note: Gemini CLI setup is obsolete. Use setup-antigravity-cli.sh instead (see doc/setup-other-agents.md)."
 echo "Setting up Smalltalk development plugin for Gemini CLI..."
 echo "Plugin repository: $PROJECT_ROOT"
 echo "Target directory: $TARGET_DIR"

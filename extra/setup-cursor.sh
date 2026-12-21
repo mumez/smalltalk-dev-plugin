@@ -2,6 +2,9 @@
 # Setup script to copy Smalltalk development plugin files to .cursor/ directory
 # This makes the plugin available in Cursor IDE
 #
+# OBSOLETE: Cursor has been integrated into Grok Build, which needs no setup script.
+# Kept for existing installations. See doc/setup-other-agents.md.
+#
 # Usage:
 #   ./extra/setup-cursor.sh [target-directory]
 #   ./extra/setup-cursor.sh -y [target-directory]  # Non-interactive mode
@@ -54,6 +57,7 @@ fi
 TARGET_DIR="$(cd "$TARGET_DIR" && pwd)"
 CURSOR_DIR="$TARGET_DIR/.cursor"
 
+echo "Note: Cursor setup is obsolete. Use Grok Build instead (see doc/setup-other-agents.md)."
 echo "Setting up Smalltalk development plugin for Cursor..."
 echo "Plugin repository: $PROJECT_ROOT"
 echo "Target directory: $TARGET_DIR"
