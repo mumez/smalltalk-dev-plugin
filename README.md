@@ -311,7 +311,7 @@ smalltalk-dev-plugin/
 │       ├── examples/        # Implementation scenarios
 │       └── references/      # Implementation analysis
 ├── extra/
-│   ├── setup-cursor.sh              # Setup script for Cursor
+│   ├── setup-cursor.sh              # Setup script for Cursor (obsolete)
 │   ├── setup-devin-desktop.sh       # Setup script for Devin Desktop
 │   ├── setup-devin-cli.sh           # Setup script for Devin CLI
 │   ├── setup-antigravity.sh         # Setup script for Antigravity IDE
