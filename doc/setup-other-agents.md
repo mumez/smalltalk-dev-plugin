@@ -22,9 +22,9 @@ See the [APM documentation](https://microsoft.github.io/apm/) for details.
 
 ## Manual Setup with Scripts
 
-Alternatively, setup scripts are provided in the `extra/` directory. Currently supported:
+Alternatively, setup scripts are provided in the `extra/` directory. [Grok Build](#grok-build) does not need one. Currently supported:
 
-- [Cursor](https://cursor.com/)
+- [Cursor](https://cursor.com/) *(obsolete — use [Grok Build](#grok-build))*
 - [Devin Desktop](https://devin.ai/desktop/) *(formerly Windsurf)*
 - [Devin CLI](https://devin.ai/cli)
 - [Antigravity IDE](https://antigravity.google/product/antigravity-ide)
@@ -46,16 +46,15 @@ Alternatively, setup scripts are provided in the `extra/` directory. Currently s
 
 `.mcp.json` sets the port as `${SIS_PORT:-8086}`. GitHub Copilot CLI and Gemini CLI expand this at runtime, so `SIS_PORT` can be changed later without re-running setup.
 
-The other agents do not support this syntax. For Cursor, Devin Desktop, Devin CLI, Antigravity IDE, and Antigravity CLI, the setup script writes the port as a literal value: the value of `SIS_PORT` at setup time, or `8086` if unset. To change the port later, re-run the setup script with `SIS_PORT` set (or edit the generated MCP config directly):
+The other agents set up by scripts do not support this syntax. For Devin Desktop, Devin CLI, Antigravity IDE, Antigravity CLI, and Cursor (obsolete), the setup script writes the port as a literal value: the value of `SIS_PORT` at setup time, or `8086` if unset. To change the port later, re-run the setup script with `SIS_PORT` set (or edit the generated MCP config directly):
 
 ```bash
-SIS_PORT=9090 ./extra/setup-cursor.sh -y
+SIS_PORT=9090 ./extra/setup-devin-desktop.sh -y
 ```
 
-Cursor and Devin Desktop support `${env:VAR}` interpolation. With `--sis-port-env`, their setup scripts write `${env:SIS_PORT}` instead, so the port follows `SIS_PORT` at runtime:
+Devin Desktop and Cursor (obsolete) support `${env:VAR}` interpolation. With `--sis-port-env`, their setup scripts write `${env:SIS_PORT}` instead, so the port follows `SIS_PORT` at runtime:
 
 ```bash
-./extra/setup-cursor.sh --sis-port-env
 ./extra/setup-devin-desktop.sh --sis-port-env
 ```
 
@@ -63,7 +62,26 @@ Cursor and Devin Desktop support `${env:VAR}` interpolation. With `--sis-port-en
 
 OpenCode, Kilo Code, and Codex CLI use their own MCP config with `8086` fixed; edit `SIS_PORT` in the generated config to change it.
 
-## Cursor
+## Grok Build
+
+No setup script is needed.
+
+### If the plugin is already installed in Claude Code
+
+Nothing to do. Grok Build automatically loads Claude Code's plugin settings, so this plugin is available as is.
+
+### If you only use Grok Build
+
+Install the plugin with the following commands:
+
+```bash
+grok plugin marketplace add mumez/smalltalk-dev-plugin
+grok plugin install smalltalk-dev@smalltalk-dev-plugin --trust
+```
+
+## Cursor *(obsolete)*
+
+> **Note:** Cursor has been integrated into [Grok Build](#grok-build). Use Grok Build for new setups. `setup-cursor.sh` is kept for existing installations.
 
 ### Setup
 
