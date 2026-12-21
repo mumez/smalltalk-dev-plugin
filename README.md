@@ -2,7 +2,7 @@
 
 [Claude Code](https://github.com/anthropics/claude-code) plugin for AI-driven Smalltalk (Pharo/Squeak) development.
 
-> Also available for [Cursor, Devin Desktop, Devin CLI, Antigravity, Antigravity CLI, GitHub Copilot CLI, OpenCode, Kilo Code, Codex CLI, and Gemini CLI](doc/setup-other-agents.md).
+> Also available for Grok Build, Devin Desktop, Devin CLI, Antigravity, Antigravity CLI, GitHub Copilot CLI, OpenCode, Kilo Code, Codex CLI, and Gemini CLI. See [Other AI Agents Setup Guide](doc/setup-other-agents.md).
 
 ## Overview
 
@@ -77,7 +77,7 @@ Install the Interop Server that matches your Smalltalk dialect:
 
 Install [Claude Code](https://github.com/anthropics/claude-code).
 
-> **Other AI agents**: If you use Cursor, Devin Desktop, Devin CLI, Antigravity, Antigravity CLI, GitHub Copilot CLI, OpenCode, Kilo Code, Codex CLI, or Gemini CLI instead of Claude Code, see [Other AI Agents Setup Guide](doc/setup-other-agents.md).
+> **Other AI agents**: If you use Grok Build, Devin Desktop, Devin CLI, Antigravity, Antigravity CLI, GitHub Copilot CLI, OpenCode, Kilo Code, Codex CLI, or Gemini CLI instead of Claude Code, see [Other AI Agents Setup Guide](doc/setup-other-agents.md).
 
 ### 3. uv
 
@@ -311,7 +311,7 @@ smalltalk-dev-plugin/
 │       ├── examples/        # Implementation scenarios
 │       └── references/      # Implementation analysis
 ├── extra/
-│   ├── setup-cursor.sh              # Setup script for Cursor
+│   ├── setup-cursor.sh              # Setup script for Cursor (obsolete)
 │   ├── setup-devin-desktop.sh       # Setup script for Devin Desktop
 │   ├── setup-devin-cli.sh           # Setup script for Devin CLI
 │   ├── setup-antigravity.sh         # Setup script for Antigravity IDE
